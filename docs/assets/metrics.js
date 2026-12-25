@@ -1,5 +1,5 @@
 (()=>{
-  const endpoint=/*WORKER*/"";
+  const endpoint="https://detal-stats.hmagev.workers.dev";
   if(!endpoint||location.protocol!=='https:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname))return;
   const key='detal:'+new URL('./',location.href).pathname+':';
   let active=false,current=null,memory={};
