@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172020">
+    <meta name="description" content="Каталог автозапчастей: фотографии, характеристики и прямая связь с продавцом. Найдите нужную деталь по названию, артикулу или номеру карточки.">
+    <title>Pachella Parts — каталог автозапчастей</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/site.css">
+    <script src="./assets/metrics.js" defer></script><script src="./assets/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#catalog">Перейти к каталогу</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="./" aria-label="Pachella Parts — главная страница">
+          <svg class="brand-mark" width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 3h15v15H3zM24 3h15v15H24zM3 24h15v15H3z" fill="currentColor"/><path d="M24 24h15v15H24z" fill="#E85A25"/></svg>
+          <span class="brand-copy"><span class="brand-name" data-brand>Pachella Parts</span><span class="brand-caption" data-tagline>Каталог автозапчастей</span></span>
+        </a>
+        <div class="header-contacts" id="header-contacts">
+          <div class="contact-placeholder">Контакты появятся здесь</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="catalog-section shell" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div><p class="eyebrow section-eyebrow">Выберите свою деталь</p><h1 id="catalog-title">Каталог запчастей<span class="title-dot">.</span></h1></div>
+          <span class="catalog-count" id="catalog-count" aria-live="polite">Загружаем каталог…</span>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <label class="sr-only" for="catalog-search">Поиск по названию, марке, артикулу или номеру карточки</label>
+            <input id="catalog-search" type="search" placeholder="Название, марка, артикул или № карточки" autocomplete="off" spellcheck="false">
+            <button class="clear-search icon-button" id="clear-search" type="button" aria-label="Очистить поиск" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+          </div>
+          <div class="sort-wrap"><label class="sr-only" for="catalog-sort">Сортировка товаров</label><select id="catalog-sort"><option value="newest">Сначала новые</option><option value="oldest">Сначала добавленные</option><option value="price-asc">Цена по возрастанию</option><option value="price-desc">Цена по убыванию</option></select><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></div>
+        </div>
+        <div class="filter-row">
+          <div class="category-filters" id="category-filters" role="group" aria-label="Категория запчастей"><button class="category-chip is-active" type="button" data-category="" aria-pressed="true">Все детали</button></div>
+          <label class="availability-filter"><input id="available-only" type="checkbox"><span>Только в наличии</span></label>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-busy="true">
+          <div class="card-skeleton" aria-hidden="true"><div></div><span></span><span></span><span></span></div><div class="card-skeleton" aria-hidden="true"><div></div><span></span><span></span><span></span></div><div class="card-skeleton" aria-hidden="true"><div></div><span></span><span></span><span></span></div>
+        </div>
+        <div class="catalog-message" id="catalog-message" role="status" hidden></div>
+        <noscript><div class="catalog-message">Для просмотра карточек включите JavaScript в настройках браузера.</div></noscript>
+      </section>
+
+      <section class="contact-strip shell" id="contact-section" aria-labelledby="contact-title">
+        <div class="contact-strip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="31" height="31"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 10h8M8 14h5"/></svg></div>
+        <div class="contact-strip-copy"><h2 id="contact-title">Нашли нужную деталь?</h2><p id="contact-description">Свяжитесь с продавцом и назовите номер карточки — так будет проще уточнить все детали.</p></div>
+        <div id="footer-contact-actions" class="contact-strip-actions"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer shell"><div class="footer-brand"><strong data-brand>Pachella Parts</strong><span data-tagline>Каталог автозапчастей</span></div><div class="footer-details" id="footer-details"></div><span class="copyright" id="copyright"></span></footer>
+
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="detail-title">
+      <div class="dialog-shell">
+        <div class="dialog-topbar"><span>Карточка товара <strong id="detail-number"></strong></span><button class="icon-button close-dialog" id="close-dialog" type="button" aria-label="Закрыть карточку"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <div class="detail-layout">
+          <div class="gallery-side">
+            <div class="gallery-stage"><img id="gallery-image" src="./images/placeholder.svg" alt="" width="900" height="750"><button class="gallery-arrow gallery-prev icon-button" id="gallery-prev" aria-label="Предыдущее фото" type="button"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button class="gallery-arrow gallery-next icon-button" id="gallery-next" aria-label="Следующее фото" type="button"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button><span class="gallery-counter" id="gallery-counter">1 / 1</span></div>
+            <div class="gallery-thumbnails" id="gallery-thumbnails" role="group" aria-label="Фотографии товара"></div>
+            <p class="gallery-help"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h1m3 0h1m3 0h1M7 13h1m3 0h1m3 0h1M8 16h8"/></svg>Листайте фотографии кнопками или клавишами ← →</p>
+          </div>
+          <div class="detail-info">
+            <div class="detail-overline"><span id="detail-category"></span><span class="status-badge" id="detail-status"></span></div>
+            <h2 id="detail-title"></h2><p class="detail-summary" id="detail-summary"></p><div class="detail-price" id="detail-price"></div>
+            <dl class="detail-specs" id="detail-specs"></dl>
+            <section class="description-section" aria-labelledby="description-title"><h3 id="description-title">О детали</h3><p id="detail-description"></p></section>
+            <div class="detail-contact"><p id="detail-contact-note"></p><div class="detail-contact-actions" id="detail-contact-actions"></div><button class="copy-link-button" id="copy-product-link" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg><span>Скопировать ссылку на карточку</span></button></div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
+

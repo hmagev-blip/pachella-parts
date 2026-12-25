@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#172020">
+  <title>Страница не найдена — каталог автозапчастей</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#172020;font:16px/1.65 "Segoe UI",Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}main{width:min(100%,560px);padding:clamp(28px,6vw,52px);border:1px solid #e0e5df;background:#fff;border-radius:20px}.mark{width:40px;height:40px;color:#e85a25;margin-bottom:30px}h1{font-size:clamp(29px,6vw,38px);letter-spacing:-1.5px;line-height:1.15;margin:0 0 18px}p{color:#69736e;margin:0 0 24px}a{display:inline-block;padding:12px 20px;border-radius:8px;background:#172020;color:white;text-decoration:none;font-weight:600;font-size:15px}a:hover{background:#34433e}a:focus-visible{outline:3px solid #e85a25;outline-offset:4px}small{display:block;margin-top:24px;color:#69736e;font-size:13px}
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="mark" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 3h15v15H3zM24 3h15v15H24zM3 24h15v15H3zM24 24h15v15H24z" fill="currentColor"/></svg>
+    <h1>Здесь пока нет детали.</h1>
+    <p>Возможно, ссылка устарела или в адресе есть опечатка. Вернитесь в каталог и найдите нужную карточку по её номеру.</p>
+    <a id="home-link" href="./">Открыть каталог</a>
+    <small>Если каталог расположен в папке проекта, откройте его начальный адрес.</small>
+  </main>
+  <script>
+    // Find the actual catalog root without assuming a GitHub repository name.
+    // All probes stay on this origin and never change data.
+    (async () => {
+      let directory = new URL('./', location.href);
+      for (let level = 0; level < 8; level += 1) {
+        try {
+          const response = await fetch(new URL('data/catalog.json', directory), { cache: 'no-cache' });
+          if (response.ok) {
+            const catalog = await response.json();
+            if (catalog.schemaVersion === 1 && Array.isArray(catalog.products)) {
+              document.getElementById('home-link').href = directory.href;
+              return;
+            }
+          }
+        } catch { /* An unavailable parent is not a catalog. */ }
+        const parent = new URL('../', directory);
+        if (parent.href === directory.href) return;
+        directory = parent;
+      }
+    })();
+  </script>
+</body>
+</html>
